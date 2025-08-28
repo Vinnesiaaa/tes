@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Surat Lamaran Kerja</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .form-section, .preview-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            grid-column: 1 / -1;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            height: 80px;
+            resize: vertical;
+        }
+
+        .btn-generate {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .letter-preview {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 30px;
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            margin-top: 20px;
+            min-height: 600px;
+        }
+
+        .letter-header {
+            text-align: right;
+            margin-bottom: 30px;
+        }
+
+        .letter-recipient {
+            margin-bottom: 30px;
+        }
+
+        .letter-content {
+            text-align: justify;
+            margin-bottom: 30px;
+        }
+
+        .letter-closing {
+            margin-top: 40px;
+        }
+
+        .signature-space {
+            height: 60px;
+            margin: 20px 0;
+        }
+
+        .btn-download, .btn-print {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-download {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-print {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .btn-download:hover, .btn-print:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Generator Surat Lamaran Kerja Otomatis</h1>
+        
+        <div class="form-section">
+            <h2>📝 Data Pelamar</h2>
+            <form id="applicationForm">
+                <div class="form-group">
+                    <label for="fullName">Nama Lengkap:</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Alamat Lengkap:</label>
+                    <textarea id="address" name="address" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Nomor Telepon:</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="education">Pendidikan Terakhir:</label>
+                    <select id="education" name="education" required>
+                        <option value="">Pilih Pendidikan</option>
+                        <option value="SMA/SMK">SMA/SMK</option>
+                        <option value="D3">Diploma 3 (D3)</option>
+                        <option value="S1">Sarjana (S1)</option>
+                        <option value="S2">Magister (S2)</option>
+                        <option value="S3">Doktor (S3)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="major">Jurusan/Program Studi:</label>
+                    <input type="text" id="major" name="major" required>
+                </div>
+
+                <h2>🏢 Data Perusahaan</h2>
+
+                <div class="form-group">
+                    <label for="companyName">Nama Perusahaan:</label>
+                    <input type="text" id="companyName" name="companyName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="hrName">Nama HRD/Penerima:</label>
+                    <input type="text" id="hrName" name="hrName" placeholder="Bpk/Ibu HRD (opsional)">
+                </div>
+
+                <div class="form-group">
+                    <label for="companyAddress">Alamat Perusahaan:</label>
+                    <textarea id="companyAddress" name="companyAddress" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="position">Posisi yang Dilamar:</label>
+                    <input type="text" id="position" name="position" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="experience">Pengalaman Kerja (tahun):</label>
+                    <select id="experience" name="experience">
+                        <option value="0">Fresh Graduate</option>
+                        <option value="1">1 tahun</option>
+                        <option value="2">2 tahun</option>
+                        <option value="3">3 tahun</option>
+                        <option value="4">4 tahun</option>
+                        <option value="5+">5+ tahun</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-generate">🚀 Buat Surat Lamaran</button>
+            </form>
+        </div>
+
+        <div class="preview-section">
+            <h2>📄 Preview Surat Lamaran</h2>
+            <div id="letterPreview" class="letter-preview">
+                <p style="text-align: center; color: #666; margin-top: 100px;">
+                    Silakan isi form di sebelah kiri untuk membuat surat lamaran kerja Anda.
+                </p>
+            </div>
+            <div id="actionButtons" class="hidden">
+                <button class="btn-print" onclick="printLetter()">🖨️ Print</button>
+                <button class="btn-download" onclick="downloadPDF()">📄 Download PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('applicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            generateLetter();
+        });
+
+        function generateLetter() {
+            const formData = new FormData(document.getElementById('applicationForm'));
+            const data = Object.fromEntries(formData);
+            
+            const today = new Date();
+            const dateString = today.toLocaleDateString('id-ID', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            const experienceText = data.experience === '0' ? 
+                'Meskipun saya seorang fresh graduate, saya memiliki semangat belajar yang tinggi dan siap untuk berkontribusi dalam perusahaan.' :
+                `Dengan pengalaman kerja ${data.experience === '5+' ? 'lebih dari 5' : data.experience} tahun, saya yakin dapat memberikan kontribusi yang maksimal untuk perusahaan.`;
+
+            const recipientName = data.hrName ? `Yth. ${data.hrName}` : 'Yth. Bapak/Ibu HRD';
+
+            const letterContent = `
+                <div class="letter-header">
+                    <p>${data.address}</p>
+                    <p>Telp: ${data.phone}</p>
+                    <p>Email: ${data.email}</p>
+                    <br>
+                    <p>${dateString}</p>
+                </div>
+
+                <div class="letter-recipient">
+                    <p>Kepada:</p>
+                    <p><strong>${recipientName}</strong></p>
+                    <p><strong>${data.companyName}</strong></p>
+                    <p>${data.companyAddress}</p>
+                </div>
+
+                <p><strong>Hal: Lamaran Kerja sebagai ${data.position}</strong></p>
+                <br>
+
+                <div class="letter-content">
+                    <p>Dengan hormat,</p>
+                    <br>
+                    <p>Saya yang bertanda tangan di bawah ini:</p>
+                    <br>
+                    <table style="margin-left: 20px; margin-bottom: 20px;">
+                        <tr><td>Nama</td><td style="padding-left: 20px;">: ${data.fullName}</td></tr>
+                        <tr><td>Pendidikan</td><td style="padding-left: 20px;">: ${data.education}</td></tr>
+                        <tr><td>Jurusan</td><td style="padding-left: 20px;">: ${data.major}</td></tr>
+                        <tr><td>Alamat</td><td style="padding-left: 20px;">: ${data.address}</td></tr>
+                        <tr><td>Telepon</td><td style="padding-left: 20px;">: ${data.phone}</td></tr>
+                        <tr><td>Email</td><td style="padding-left: 20px;">: ${data.email}</td></tr>
+                    </table>
+
+                    <p>Dengan ini saya mengajukan permohonan untuk dapat bergabung di perusahaan yang Bapak/Ibu pimpin sebagai <strong>${data.position}</strong>.</p>
+                    <br>
+                    <p>${experienceText} Saya juga memiliki kemampuan komunikasi yang baik, dapat bekerja dalam tim, serta mampu beradaptasi dengan cepat terhadap lingkungan kerja yang baru.</p>
+                    <br>
+                    <p>Sebagai bahan pertimbangan, saya lampirkan berkas-berkas sebagai berikut:</p>
+                    <ol style="margin-left: 30px; margin-bottom: 20px;">
+                        <li>Daftar Riwayat Hidup</li>
+                        <li>Fotocopy Ijazah dan Transkrip Nilai</li>
+                        <li>Fotocopy Kartu Tanda Penduduk (KTP)</li>
+                        <li>Pas foto terbaru ukuran 4x6</li>
+                        <li>Fotocopy Sertifikat/Piagam yang pernah diraih</li>
+                    </ol>
+                    
+                    <p>Demikian surat lamaran kerja ini saya buat dengan sebenar-benarnya. Besar harapan saya untuk dapat diterima di perusahaan yang Bapak/Ibu pimpin. Atas perhatian dan pertimbangannya, saya ucapkan terima kasih.</p>
+                </div>
+
+                <div class="letter-closing">
+                    <div style="text-align: right;">
+                        <p>Hormat saya,</p>
+                        <div class="signature-space"></div>
+                        <p><strong>${data.fullName}</strong></p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('letterPreview').innerHTML = letterContent;
+            document.getElementById('actionButtons').classList.remove('hidden');
+        }
+
+        function printLetter() {
+            const printContent = document.getElementById('letterPreview').innerHTML;
+            const printWindow = window.open('', '', 'width=800,height=600');
+            
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Surat Lamaran Kerja</title>
+                    <style>
+                        body { font-family: 'Times New Roman', serif; line-height: 1.6; padding: 20px; }
+                        .letter-header { text-align: right; margin-bottom: 30px; }
+                        .letter-recipient { margin-bottom: 30px; }
+                        .letter-content { text-align: justify; margin-bottom: 30px; }
+                        .letter-closing { margin-top: 40px; }
+                        .signature-space { height: 60px; margin: 20px 0; }
+                        table { border-collapse: collapse; }
+                        td { padding: 2px 0; }
+                    </style>
+                </head>
+                <body>
+                    ${printContent}
+                </body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        function downloadPDF() {
+            alert('Fitur download PDF memerlukan library tambahan. Silakan gunakan fitur Print dan pilih "Save as PDF" di browser Anda.');
+            printLetter();
+        }
+
+        // Auto-generate preview saat user mengetik
+        document.getElementById('applicationForm').addEventListener('input', function() {
+            const requiredFields = ['fullName', 'address', 'phone', 'email', 'education', 'major', 'companyName', 'companyAddress', 'position'];
+            const allFilled = requiredFields.every(field => {
+                const element = document.getElementById(field);
+                return element && element.value.trim() !== '';
+            });
+            
+            if (allFilled) {
+                generateLetter();
+            }
+        });
+    </script>
+</body>
+</html>
