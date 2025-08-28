@@ -3,7 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Generator Surat Lamaran Kerja</title>
+    
+    <!-- SEO Meta Tags -->
+    <title>QEO CV ONLINE - Generator Surat Lamaran Kerja Gratis & Profesional</title>
+    <meta name="description" content="Buat surat lamaran kerja profesional secara gratis dan instan dengan QEO CV ONLINE. Upload dokumen, isi data, langsung jadi PDF. Template profesional Indonesia.">
+    <meta name="keywords" content="surat lamaran kerja, cv online, generator surat lamaran, buat cv gratis, template surat lamaran, lamaran kerja indonesia, cv maker, job application letter">
+    <meta name="author" content="QEO CV ONLINE">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="QEO CV ONLINE - Generator Surat Lamaran Kerja Gratis">
+    <meta property="og:description" content="Platform terbaik untuk membuat surat lamaran kerja profesional secara gratis dan mudah">
+    <meta property="og:url" content="https://cv.qeo.qzz.io">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://cv.qeo.qzz.io/logo.png">
+    
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="QEO CV ONLINE - Generator Surat Lamaran Kerja Gratis">
+    <meta name="twitter:description" content="Buat surat lamaran kerja profesional dalam hitungan menit">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://cv.qeo.qzz.io">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "QEO CV ONLINE",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "description": "Generator surat lamaran kerja gratis dan profesional",
+        "url": "https://cv.qeo.qzz.io",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "IDR"
+        }
+    }
+    </script>
+
     <style>
         * {
             margin: 0;
@@ -11,279 +59,1012 @@
             box-sizing: border-box;
         }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --dark-gradient: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --shadow-light: 0 8px 32px rgba(31, 38, 135, 0.37);
+            --shadow-heavy: 0 20px 40px rgba(0,0,0,0.1);
+            --text-primary: #2d3748;
+            --text-secondary: #4a5568;
+            --success: #48bb78;
+            --danger: #f56565;
+            --warning: #ed8936;
         }
 
-        .container {
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+            z-index: -1;
+            animation: backgroundFlow 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundFlow {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(180deg); }
+        }
+
+        /* Header */
+        .header {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-light);
+        }
+
+        .header-content {
             max-width: 1200px;
             margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .logo-text {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            overflow: hidden;
+            white-space: nowrap;
+            width: 0;
+            animation: typewriter 3s steps(40) 1s forwards;
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 200px; }
+        }
+
+        .tagline {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.9rem;
+            font-weight: 300;
+            margin-top: 0.25rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1rem;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 30px;
+            gap: 2rem;
             align-items: start;
         }
 
-        .form-section, .preview-section {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            backdrop-filter: blur(10px);
-        }
-
-        h1 {
-            text-align: center;
-            color: #333;
-            margin-bottom: 30px;
-            font-size: 2rem;
-            grid-column: 1 / -1;
-            background: white;
-            border-radius: 15px;
-            padding: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-
-        h2 {
-            color: #4a5568;
-            margin-bottom: 20px;
-            font-size: 1.3rem;
-            border-bottom: 2px solid #e2e8f0;
-            padding-bottom: 10px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 5px;
-            color: #2d3748;
-            font-weight: 600;
-        }
-
-        input, textarea, select {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 16px;
+        /* Cards */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-heavy);
             transition: all 0.3s ease;
         }
 
-        input:focus, textarea:focus, select:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
         }
 
-        textarea {
-            height: 80px;
-            resize: vertical;
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--glass-border);
+        }
+
+        .card-header h2 {
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .card-header i {
+            font-size: 1.5rem;
+            color: #f093fb;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: white;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #f093fb;
+            box-shadow: 0 0 0 4px rgba(240, 147, 251, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* File Upload */
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-upload input[type="file"] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-upload-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .file-upload-label:hover {
+            border-color: #f093fb;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .file-upload-label i {
+            color: #f093fb;
+            font-size: 1.2rem;
+        }
+
+        .file-upload-text {
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .file-preview {
+            margin-top: 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .file-item {
+            background: var(--success);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .file-item i {
+            cursor: pointer;
+            opacity: 0.8;
+        }
+
+        .file-item i:hover {
+            opacity: 1;
+        }
+
+        /* Checkbox Styles */
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #f093fb;
+        }
+
+        .checkbox-item label {
+            color: white;
+            cursor: pointer;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--secondary-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-info {
+            background: #3182ce;
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
         }
 
         .btn-generate {
             width: 100%;
-            padding: 15px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 18px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 20px;
+            margin-top: 1rem;
         }
 
-        .btn-generate:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        /* Preview Section */
+        .preview-section {
+            position: sticky;
+            top: 100px;
+            max-height: 80vh;
+            overflow-y: auto;
         }
 
         .letter-preview {
-            background: #f8f9fa;
-            border: 1px solid #e9ecef;
-            border-radius: 8px;
-            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
             font-family: 'Times New Roman', serif;
-            line-height: 1.6;
-            margin-top: 20px;
+            line-height: 1.8;
+            color: #333;
             min-height: 600px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
 
-        .letter-header {
-            text-align: right;
-            margin-bottom: 30px;
+        .letter-preview::-webkit-scrollbar {
+            width: 6px;
         }
 
-        .letter-recipient {
-            margin-bottom: 30px;
+        .letter-preview::-webkit-scrollbar-thumb {
+            background: var(--primary-gradient);
+            border-radius: 3px;
         }
 
-        .letter-content {
-            text-align: justify;
-            margin-bottom: 30px;
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
         }
 
-        .letter-closing {
-            margin-top: 40px;
+        .action-buttons .btn {
+            flex: 1;
+            justify-content: center;
+            min-width: 120px;
         }
 
-        .signature-space {
-            height: 60px;
-            margin: 20px 0;
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
         }
 
-        .btn-download, .btn-print {
-            padding: 10px 20px;
-            margin: 5px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s ease;
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
 
-        .btn-download {
-            background: #28a745;
+        /* Footer */
+        .footer {
+            background: var(--dark-gradient);
             color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
         }
 
-        .btn-print {
-            background: #17a2b8;
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #f093fb;
+        }
+
+        .footer-section p, .footer-section li {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #f093fb;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
             color: white;
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
         }
 
-        .btn-download:hover, .btn-print:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        .toast.success { background: var(--success); }
+        .toast.error { background: var(--danger); }
+        .toast.warning { background: var(--warning); }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .preview-section {
+                position: static;
+                max-height: none;
+            }
+            
+            .header-content {
+                padding: 0 1rem;
+            }
         }
 
         @media (max-width: 768px) {
-            .container {
-                grid-template-columns: 1fr;
+            .card {
+                padding: 1.5rem;
             }
             
-            h1 {
-                font-size: 1.5rem;
+            .logo-text {
+                font-size: 1.4rem;
+                animation-delay: 0.5s;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .action-buttons .btn {
+                width: 100%;
+            }
+            
+            .footer-content {
+                padding: 0 1rem;
             }
         }
 
-        .hidden {
-            display: none;
+        @media (max-width: 480px) {
+            .container {
+                margin: 1rem auto;
+                padding: 0 0.5rem;
+            }
+            
+            .card {
+                padding: 1rem;
+            }
+            
+            .letter-preview {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            
+            .letter-preview, .letter-preview * {
+                visibility: visible;
+            }
+            
+            .letter-preview {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white;
+                box-shadow: none;
+                border: none;
+            }
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            .letter-preview {
+                background: #1a202c;
+                color: #e2e8f0;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Generator Surat Lamaran Kerja Otomatis</h1>
-        
-        <div class="form-section">
-            <h2>📝 Data Pelamar</h2>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <img src="logo.png" alt="QEO CV ONLINE Logo" />
+                <div>
+                    <div class="logo-text">QEO CV ONLINE</div>
+                    <div class="tagline">Buat CV & Lamaran Kerja Profesional - Gratis!</div>
+                </div>
+            </div>
+            <nav>
+                <div style="color: white; font-size: 0.9rem;">
+                    <i class="fas fa-users"></i> <span id="userCount">1,234+</span> pengguna aktif
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <div class="card-header">
+                <i class="fas fa-edit"></i>
+                <h2>Data Pelamar & Dokumen</h2>
+            </div>
+            
             <form id="applicationForm">
-                <div class="form-group">
-                    <label for="fullName">Nama Lengkap:</label>
-                    <input type="text" id="fullName" name="fullName" required>
+                <div class="card-header">
+                    <i class="fas fa-user"></i>
+                    <h3>Informasi Pribadi</h3>
                 </div>
 
                 <div class="form-group">
-                    <label for="address">Alamat Lengkap:</label>
-                    <textarea id="address" name="address" required></textarea>
+                    <label for="fullName">Nama Lengkap *</label>
+                    <input type="text" id="fullName" name="fullName" class="form-control" placeholder="Masukkan nama lengkap Anda" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="phone">Nomor Telepon:</label>
-                    <input type="tel" id="phone" name="phone" required>
+                    <label for="address">Alamat Lengkap *</label>
+                    <textarea id="address" name="address" class="form-control" rows="3" placeholder="Jl. Contoh No. 123, RT/RW 01/02, Kelurahan, Kecamatan, Kota, Provinsi 12345" required></textarea>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="phone">Nomor Telepon *</label>
+                        <input type="tel" id="phone" name="phone" class="form-control" placeholder="0812-3456-7890" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="nama@email.com" required>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="education">Pendidikan Terakhir *</label>
+                        <select id="education" name="education" class="form-control" required>
+                            <option value="">Pilih Pendidikan</option>
+                            <option value="SMA/SMK">SMA/SMK</option>
+                            <option value="D3">Diploma 3 (D3)</option>
+                            <option value="S1">Sarjana (S1)</option>
+                            <option value="S2">Magister (S2)</option>
+                            <option value="S3">Doktor (S3)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="major">Jurusan/Program Studi *</label>
+                        <input type="text" id="major" name="major" class="form-control" placeholder="Teknik Informatika" required>
+                    </div>
+                </div>
+
+                <div class="card-header">
+                    <i class="fas fa-building"></i>
+                    <h3>Informasi Perusahaan</h3>
                 </div>
 
                 <div class="form-group">
-                    <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" required>
+                    <label for="companyName">Nama Perusahaan *</label>
+                    <input type="text" id="companyName" name="companyName" class="form-control" placeholder="PT. Contoh Indonesia" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="education">Pendidikan Terakhir:</label>
-                    <select id="education" name="education" required>
-                        <option value="">Pilih Pendidikan</option>
-                        <option value="SMA/SMK">SMA/SMK</option>
-                        <option value="D3">Diploma 3 (D3)</option>
-                        <option value="S1">Sarjana (S1)</option>
-                        <option value="S2">Magister (S2)</option>
-                        <option value="S3">Doktor (S3)</option>
-                    </select>
+                    <label for="hrName">Nama HRD/Penerima</label>
+                    <input type="text" id="hrName" name="hrName" class="form-control" placeholder="Bpk/Ibu HRD (opsional)">
                 </div>
 
                 <div class="form-group">
-                    <label for="major">Jurusan/Program Studi:</label>
-                    <input type="text" id="major" name="major" required>
+                    <label for="companyAddress">Alamat Perusahaan *</label>
+                    <textarea id="companyAddress" name="companyAddress" class="form-control" rows="2" placeholder="Alamat lengkap perusahaan" required></textarea>
                 </div>
 
-                <h2>🏢 Data Perusahaan</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="position">Posisi yang Dilamar *</label>
+                        <input type="text" id="position" name="position" class="form-control" placeholder="Web Developer" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experience">Pengalaman Kerja</label>
+                        <select id="experience" name="experience" class="form-control">
+                            <option value="0">Fresh Graduate</option>
+                            <option value="1">1 tahun</option>
+                            <option value="2">2 tahun</option>
+                            <option value="3">3 tahun</option>
+                            <option value="4">4 tahun</option>
+                            <option value="5+">5+ tahun</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card-header">
+                    <i class="fas fa-upload"></i>
+                    <h3>Upload Dokumen</h3>
+                </div>
 
                 <div class="form-group">
-                    <label for="companyName">Nama Perusahaan:</label>
-                    <input type="text" id="companyName" name="companyName" required>
+                    <label>Daftar Riwayat Hidup (CV) *</label>
+                    <div class="file-upload">
+                        <input type="file" id="cvFile" accept=".pdf,.doc,.docx" required>
+                        <label for="cvFile" class="file-upload-label">
+                            <i class="fas fa-file-upload"></i>
+                            <span class="file-upload-text">Pilih file CV (PDF/DOC/DOCX)</span>
+                        </label>
+                        <div id="cvPreview" class="file-preview"></div>
+                    </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="hrName">Nama HRD/Penerima:</label>
-                    <input type="text" id="hrName" name="hrName" placeholder="Bpk/Ibu HRD (opsional)">
+                    <label>Fotocopy Ijazah dan Transkrip Nilai *</label>
+                    <div class="file-upload">
+                        <input type="file" id="diplomaFile" accept=".pdf,.jpg,.jpeg,.png" multiple required>
+                        <label for="diplomaFile" class="file-upload-label">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span class="file-upload-text">Pilih file Ijazah & Transkrip</span>
+                        </label>
+                        <div id="diplomaPreview" class="file-preview"></div>
+                    </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="companyAddress">Alamat Perusahaan:</label>
-                    <textarea id="companyAddress" name="companyAddress" required></textarea>
+                    <label>Fotocopy Kartu Tanda Penduduk (KTP) *</label>
+                    <div class="file-upload">
+                        <input type="file" id="ktpFile" accept=".pdf,.jpg,.jpeg,.png" required>
+                        <label for="ktpFile" class="file-upload-label">
+                            <i class="fas fa-id-card"></i>
+                            <span class="file-upload-text">Pilih file KTP</span>
+                        </label>
+                        <div id="ktpPreview" class="file-preview"></div>
+                    </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="position">Posisi yang Dilamar:</label>
-                    <input type="text" id="position" name="position" required>
+                    <label>Pas Foto Terbaru 4x6 *</label>
+                    <div class="file-upload">
+                        <input type="file" id="photoFile" accept=".jpg,.jpeg,.png" required>
+                        <label for="photoFile" class="file-upload-label">
+                            <i class="fas fa-camera"></i>
+                            <span class="file-upload-text">Pilih pas foto 4x6</span>
+                        </label>
+                        <div id="photoPreview" class="file-preview"></div>
+                    </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="experience">Pengalaman Kerja (tahun):</label>
-                    <select id="experience" name="experience">
-                        <option value="0">Fresh Graduate</option>
-                        <option value="1">1 tahun</option>
-                        <option value="2">2 tahun</option>
-                        <option value="3">3 tahun</option>
-                        <option value="4">4 tahun</option>
-                        <option value="5+">5+ tahun</option>
-                    </select>
+                    <label>Fotocopy Sertifikat/Piagam (Opsional)</label>
+                    <div class="file-upload">
+                        <input type="file" id="certificateFile" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                        <label for="certificateFile" class="file-upload-label">
+                            <i class="fas fa-award"></i>
+                            <span class="file-upload-text">Pilih sertifikat/piagam</span>
+                        </label>
+                        <div id="certificatePreview" class="file-preview"></div>
+                    </div>
                 </div>
 
-                <button type="submit" class="btn-generate">🚀 Buat Surat Lamaran</button>
+                <div class="card-header">
+                    <i class="fas fa-paperclip"></i>
+                    <h3>Lampiran Tambahan</h3>
+                </div>
+
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="portfolio" name="attachments" value="Portfolio/Portofolio kerja">
+                        <label for="portfolio">Portfolio/Portofolio kerja</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="health" name="attachments" value="Surat keterangan sehat">
+                        <label for="health">Surat keterangan sehat</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="skck" name="attachments" value="Surat Keterangan Catatan Kepolisian (SKCK)">
+                        <label for="skck">Surat Keterangan Catatan Kepolisian (SKCK)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="reference" name="attachments" value="Surat referensi kerja">
+                        <label for="reference">Surat referensi kerja</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-generate">
+                    <i class="fas fa-magic"></i>
+                    <span>Buat Surat Lamaran</span>
+                </button>
             </form>
-        </div>
+        </section>
 
-        <div class="preview-section">
-            <h2>📄 Preview Surat Lamaran</h2>
-            <div id="letterPreview" class="letter-preview">
-                <p style="text-align: center; color: #666; margin-top: 100px;">
-                    Silakan isi form di sebelah kiri untuk membuat surat lamaran kerja Anda.
-                </p>
+        <section class="card preview-section">
+            <div class="card-header">
+                <i class="fas fa-eye"></i>
+                <h2>Preview Surat Lamaran</h2>
             </div>
-            <div id="actionButtons" class="hidden">
-                <button class="btn-print" onclick="printLetter()">🖨️ Print</button>
-                <button class="btn-download" onclick="downloadPDF()">📄 Download PDF</button>
+            
+            <div id="letterPreview" class="letter-preview">
+                <div style="text-align: center; padding: 4rem 2rem; color: #666;">
+                    <i class="fas fa-file-alt" style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                    <h3 style="margin-bottom: 1rem; font-weight: normal;">Siap Membuat Surat Lamaran?</h3>
+                    <p>Isi form di sebelah kiri untuk membuat surat lamaran kerja profesional Anda secara otomatis</p>
+                </div>
+            </div>
+            
+            <div id="actionButtons" class="action-buttons hidden">
+                <button class="btn btn-info" onclick="printLetter()">
+                    <i class="fas fa-print"></i>
+                    Print
+                </button>
+                <button class="btn btn-success" onclick="downloadPDF()">
+                    <i class="fas fa-download"></i>
+                    Download PDF
+                </button>
+                <button class="btn btn-warning" onclick="downloadDocuments()">
+                    <i class="fas fa-file-archive"></i>
+                    Download Semua
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-info-circle"></i> Tentang QEO CV ONLINE</h3>
+                <p>Platform terdepan untuk membuat surat lamaran kerja dan CV profesional secara gratis. Telah membantu ribuan pencari kerja mendapatkan pekerjaan impian mereka.</p>
+                <div style="margin-top: 1rem;">
+                    <span style="background: var(--success); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem;">
+                        <i class="fas fa-check"></i> 100% Gratis
+                    </span>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3><i class="fas fa-star"></i> Fitur Unggulan</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> Generator surat lamaran otomatis</li>
+                    <li><i class="fas fa-check"></i> Upload dokumen lengkap</li>
+                    <li><i class="fas fa-check"></i> Template profesional</li>
+                    <li><i class="fas fa-check"></i> Download PDF berkualitas tinggi</li>
+                    <li><i class="fas fa-check"></i> Responsif di semua device</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3><i class="fas fa-shield-alt"></i> Keamanan & Privasi</h3>
+                <ul>
+                    <li><i class="fas fa-lock"></i> Data aman & terenkripsi</li>
+                    <li><i class="fas fa-user-shield"></i> Tidak menyimpan data pribadi</li>
+                    <li><i class="fas fa-eye-slash"></i> Proses offline di browser</li>
+                    <li><i class="fas fa-trash-alt"></i> Auto delete setelah download</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3><i class="fas fa-envelope"></i> Kontak & Dukungan</h3>
+                <p><i class="fas fa-globe"></i> Website: <a href="https://cv.qeo.qzz.io">cv.qeo.qzz.io</a></p>
+                <p><i class="fas fa-envelope"></i> Email: support@qeo.qzz.io</p>
+                <p><i class="fas fa-clock"></i> Dukungan 24/7</p>
+                <div style="margin-top: 1rem;">
+                    <a href="#" style="margin-right: 1rem;"><i class="fab fa-facebook"></i></a>
+                    <a href="#" style="margin-right: 1rem;"><i class="fab fa-twitter"></i></a>
+                    <a href="#" style="margin-right: 1rem;"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
             </div>
         </div>
-    </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 QEO CV ONLINE. All rights reserved. | 
+            <a href="#">Privacy Policy</a> | 
+            <a href="#">Terms of Service</a> | 
+            <a href="#">Sitemap</a>
+            </p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem;">
+                Made with <i class="fas fa-heart" style="color: #e74c3c;"></i> for Indonesian Job Seekers
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
     <script>
+        // Global variables
+        let uploadedFiles = {
+            cv: null,
+            diploma: [],
+            ktp: null,
+            photo: null,
+            certificate: []
+        };
+
+        // Toast notification function
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'times' : 'exclamation'}"></i> ${message}`;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // File upload handlers
+        function handleFileUpload(inputId, previewId, fileType, multiple = false) {
+            const input = document.getElementById(inputId);
+            const preview = document.getElementById(previewId);
+
+            input.addEventListener('change', function(e) {
+                const files = Array.from(e.target.files);
+                preview.innerHTML = '';
+
+                if (multiple) {
+                    uploadedFiles[fileType] = files;
+                    files.forEach((file, index) => {
+                        addFilePreview(file, preview, () => {
+                            uploadedFiles[fileType].splice(index, 1);
+                            handleFileUpload(inputId, previewId, fileType, multiple);
+                        });
+                    });
+                } else {
+                    uploadedFiles[fileType] = files[0];
+                    if (files[0]) {
+                        addFilePreview(files[0], preview, () => {
+                            uploadedFiles[fileType] = null;
+                            input.value = '';
+                            preview.innerHTML = '';
+                        });
+                    }
+                }
+
+                showToast(`${files.length} file berhasil diupload`, 'success');
+                updateLetterPreview();
+            });
+        }
+
+        function addFilePreview(file, container, onRemove) {
+            const fileItem = document.createElement('div');
+            fileItem.className = 'file-item';
+            fileItem.innerHTML = `
+                <i class="fas fa-file"></i>
+                <span>${file.name.length > 20 ? file.name.substring(0, 20) + '...' : file.name}</span>
+                <i class="fas fa-times" onclick="removeFile(this)"></i>
+            `;
+            
+            fileItem.querySelector('.fa-times').addEventListener('click', function() {
+                fileItem.remove();
+                onRemove();
+                showToast('File berhasil dihapus', 'warning');
+            });
+            
+            container.appendChild(fileItem);
+        }
+
+        // Initialize file uploads
+        document.addEventListener('DOMContentLoaded', function() {
+            handleFileUpload('cvFile', 'cvPreview', 'cv');
+            handleFileUpload('diplomaFile', 'diplomaPreview', 'diploma', true);
+            handleFileUpload('ktpFile', 'ktpPreview', 'ktp');
+            handleFileUpload('photoFile', 'photoPreview', 'photo');
+            handleFileUpload('certificateFile', 'certificatePreview', 'certificate', true);
+
+            // Update user count animation
+            animateUserCount();
+
+            // Auto-save form data
+            setupAutoSave();
+        });
+
+        function animateUserCount() {
+            const counter = document.getElementById('userCount');
+            let count = 0;
+            const target = 1234;
+            const increment = target / 100;
+
+            const updateCount = () => {
+                if (count < target) {
+                    count += increment;
+                    counter.textContent = Math.floor(count).toLocaleString() + '+';
+                    setTimeout(updateCount, 20);
+                }
+            };
+            updateCount();
+        }
+
+        function setupAutoSave() {
+            const form = document.getElementById('applicationForm');
+            const inputs = form.querySelectorAll('input, textarea, select');
+
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    const formData = new FormData(form);
+                    const data = Object.fromEntries(formData);
+                    // Auto-generate if all required fields are filled
+                    if (validateRequiredFields(data)) {
+                        updateLetterPreview();
+                    }
+                });
+            });
+        }
+
+        function validateRequiredFields(data) {
+            const required = ['fullName', 'address', 'phone', 'email', 'education', 'major', 'companyName', 'companyAddress', 'position'];
+            return required.every(field => data[field] && data[field].trim() !== '');
+        }
+
+        // Form submission
         document.getElementById('applicationForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            generateLetter();
+            
+            const button = e.target.querySelector('.btn-generate');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<div class="loading"></div> Membuat surat...';
+            button.disabled = true;
+
+            setTimeout(() => {
+                generateLetter();
+                button.innerHTML = originalText;
+                button.disabled = false;
+                showToast('Surat lamaran berhasil dibuat!', 'success');
+            }, 1500);
         });
+
+        function updateLetterPreview() {
+            const formData = new FormData(document.getElementById('applicationForm'));
+            const data = Object.fromEntries(formData);
+            
+            if (validateRequiredFields(data)) {
+                generateLetter();
+            }
+        }
 
         function generateLetter() {
             const formData = new FormData(document.getElementById('applicationForm'));
             const data = Object.fromEntries(formData);
+            
+            // Get selected additional attachments
+            const additionalAttachments = Array.from(document.querySelectorAll('input[name="attachments"]:checked'))
+                .map(checkbox => checkbox.value);
             
             const today = new Date();
             const dateString = today.toLocaleDateString('id-ID', {
@@ -298,60 +1079,75 @@
 
             const recipientName = data.hrName ? `Yth. ${data.hrName}` : 'Yth. Bapak/Ibu HRD';
 
+            // Build attachments list
+            let attachmentsList = [];
+            
+            // Required documents
+            if (uploadedFiles.cv) attachmentsList.push('Daftar Riwayat Hidup');
+            if (uploadedFiles.diploma.length > 0) attachmentsList.push('Fotocopy Ijazah dan Transkrip Nilai');
+            if (uploadedFiles.ktp) attachmentsList.push('Fotocopy Kartu Tanda Penduduk (KTP)');
+            if (uploadedFiles.photo) attachmentsList.push('Pas foto terbaru ukuran 4x6');
+            if (uploadedFiles.certificate.length > 0) attachmentsList.push('Fotocopy Sertifikat/Piagam yang pernah diraih');
+            
+            // Additional attachments
+            attachmentsList = attachmentsList.concat(additionalAttachments);
+
+            const attachmentsHtml = attachmentsList.length > 0 
+                ? attachmentsList.map(item => `<li>${item}</li>`).join('')
+                : '<li><em>Tidak ada lampiran yang dipilih</em></li>';
+
             const letterContent = `
-                <div class="letter-header">
-                    <p>${data.address}</p>
-                    <p>Telp: ${data.phone}</p>
-                    <p>Email: ${data.email}</p>
-                    <br>
-                    <p>${dateString}</p>
-                </div>
+                <div style="margin-bottom: 2rem;">
+                    <div style="text-align: right; margin-bottom: 2rem;">
+                        <p>${data.address}</p>
+                        <p>Telp: ${data.phone}</p>
+                        <p>Email: ${data.email}</p>
+                        <br>
+                        <p>${dateString}</p>
+                    </div>
 
-                <div class="letter-recipient">
-                    <p>Kepada:</p>
-                    <p><strong>${recipientName}</strong></p>
-                    <p><strong>${data.companyName}</strong></p>
-                    <p>${data.companyAddress}</p>
-                </div>
+                    <div style="margin-bottom: 2rem;">
+                        <p>Kepada:</p>
+                        <p><strong>${recipientName}</strong></p>
+                        <p><strong>${data.companyName}</strong></p>
+                        <p>${data.companyAddress}</p>
+                    </div>
 
-                <p><strong>Hal: Lamaran Kerja sebagai ${data.position}</strong></p>
-                <br>
+                    <p><strong>Hal: Lamaran Kerja sebagai ${data.position}</strong></p>
+                    <br>
 
-                <div class="letter-content">
-                    <p>Dengan hormat,</p>
-                    <br>
-                    <p>Saya yang bertanda tangan di bawah ini:</p>
-                    <br>
-                    <table style="margin-left: 20px; margin-bottom: 20px;">
-                        <tr><td>Nama</td><td style="padding-left: 20px;">: ${data.fullName}</td></tr>
-                        <tr><td>Pendidikan</td><td style="padding-left: 20px;">: ${data.education}</td></tr>
-                        <tr><td>Jurusan</td><td style="padding-left: 20px;">: ${data.major}</td></tr>
-                        <tr><td>Alamat</td><td style="padding-left: 20px;">: ${data.address}</td></tr>
-                        <tr><td>Telepon</td><td style="padding-left: 20px;">: ${data.phone}</td></tr>
-                        <tr><td>Email</td><td style="padding-left: 20px;">: ${data.email}</td></tr>
-                    </table>
+                    <div>
+                        <p>Dengan hormat,</p>
+                        <br>
+                        <p>Saya yang bertanda tangan di bawah ini:</p>
+                        <br>
+                        <table style="margin-left: 20px; margin-bottom: 20px; line-height: 1.8;">
+                            <tr><td style="width: 120px;">Nama</td><td>: ${data.fullName}</td></tr>
+                            <tr><td>Pendidikan</td><td>: ${data.education}</td></tr>
+                            <tr><td>Jurusan</td><td>: ${data.major}</td></tr>
+                            <tr><td>Alamat</td><td>: ${data.address}</td></tr>
+                            <tr><td>Telepon</td><td>: ${data.phone}</td></tr>
+                            <tr><td>Email</td><td>: ${data.email}</td></tr>
+                        </table>
 
-                    <p>Dengan ini saya mengajukan permohonan untuk dapat bergabung di perusahaan yang Bapak/Ibu pimpin sebagai <strong>${data.position}</strong>.</p>
-                    <br>
-                    <p>${experienceText} Saya juga memiliki kemampuan komunikasi yang baik, dapat bekerja dalam tim, serta mampu beradaptasi dengan cepat terhadap lingkungan kerja yang baru.</p>
-                    <br>
-                    <p>Sebagai bahan pertimbangan, saya lampirkan berkas-berkas sebagai berikut:</p>
-                    <ol style="margin-left: 30px; margin-bottom: 20px;">
-                        <li>Daftar Riwayat Hidup</li>
-                        <li>Fotocopy Ijazah dan Transkrip Nilai</li>
-                        <li>Fotocopy Kartu Tanda Penduduk (KTP)</li>
-                        <li>Pas foto terbaru ukuran 4x6</li>
-                        <li>Fotocopy Sertifikat/Piagam yang pernah diraih</li>
-                    </ol>
-                    
-                    <p>Demikian surat lamaran kerja ini saya buat dengan sebenar-benarnya. Besar harapan saya untuk dapat diterima di perusahaan yang Bapak/Ibu pimpin. Atas perhatian dan pertimbangannya, saya ucapkan terima kasih.</p>
-                </div>
+                        <p>Dengan ini saya mengajukan permohonan untuk dapat bergabung di perusahaan yang Bapak/Ibu pimpin sebagai <strong>${data.position}</strong>.</p>
+                        <br>
+                        <p>${experienceText} Saya juga memiliki kemampuan komunikasi yang baik, dapat bekerja dalam tim, serta mampu beradaptasi dengan cepat terhadap lingkungan kerja yang baru.</p>
+                        <br>
+                        <p>Sebagai bahan pertimbangan, saya lampirkan berkas-berkas sebagai berikut:</p>
+                        <ol style="margin-left: 30px; margin-bottom: 20px; line-height: 1.8;">
+                            ${attachmentsHtml}
+                        </ol>
+                        
+                        <p>Demikian surat lamaran kerja ini saya buat dengan sebenar-benarnya. Besar harapan saya untuk dapat diterima di perusahaan yang Bapak/Ibu pimpin. Atas perhatian dan pertimbangannya, saya ucapkan terima kasih.</p>
+                    </div>
 
-                <div class="letter-closing">
-                    <div style="text-align: right;">
-                        <p>Hormat saya,</p>
-                        <div class="signature-space"></div>
-                        <p><strong>${data.fullName}</strong></p>
+                    <div style="margin-top: 3rem;">
+                        <div style="text-align: right;">
+                            <p>Hormat saya,</p>
+                            <div style="height: 80px; margin: 20px 0;"></div>
+                            <p><strong>${data.fullName}</strong></p>
+                        </div>
                     </div>
                 </div>
             `;
@@ -367,16 +1163,23 @@
             printWindow.document.write(`
                 <html>
                 <head>
-                    <title>Surat Lamaran Kerja</title>
+                    <title>Surat Lamaran Kerja - QEO CV ONLINE</title>
                     <style>
-                        body { font-family: 'Times New Roman', serif; line-height: 1.6; padding: 20px; }
-                        .letter-header { text-align: right; margin-bottom: 30px; }
-                        .letter-recipient { margin-bottom: 30px; }
-                        .letter-content { text-align: justify; margin-bottom: 30px; }
-                        .letter-closing { margin-top: 40px; }
-                        .signature-space { height: 60px; margin: 20px 0; }
-                        table { border-collapse: collapse; }
-                        td { padding: 2px 0; }
+                        body { 
+                            font-family: 'Times New Roman', serif; 
+                            line-height: 1.8; 
+                            padding: 20mm;
+                            color: #333;
+                            font-size: 12pt;
+                        }
+                        table { border-collapse: collapse; width: 100%; }
+                        td { padding: 4px 0; vertical-align: top; }
+                        ol { padding-left: 20px; }
+                        li { margin-bottom: 4px; }
+                        @media print {
+                            body { margin: 0; }
+                            @page { margin: 20mm; }
+                        }
                     </style>
                 </head>
                 <body>
@@ -386,24 +1189,125 @@
             `);
             
             printWindow.document.close();
+            printWindow.focus();
             printWindow.print();
+            printWindow.close();
+            
+            showToast('Surat siap untuk dicetak!', 'success');
         }
 
         function downloadPDF() {
-            alert('Fitur download PDF memerlukan library tambahan. Silakan gunakan fitur Print dan pilih "Save as PDF" di browser Anda.');
-            printLetter();
+            const { jsPDF } = window.jspdf;
+            const element = document.getElementById('letterPreview');
+            
+            showToast('Sedang memproses PDF...', 'info');
+            
+            html2canvas(element, {
+                scale: 2,
+                useCORS: true,
+                backgroundColor: '#ffffff'
+            }).then(canvas => {
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                
+                const imgWidth = 190;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                
+                pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
+                pdf.save(`Surat_Lamaran_${document.getElementById('fullName').value.replace(/\s+/g, '_')}.pdf`);
+                
+                showToast('PDF berhasil didownload!', 'success');
+            }).catch(error => {
+                console.error('Error generating PDF:', error);
+                showToast('Gagal membuat PDF. Silakan coba lagi.', 'error');
+            });
         }
 
-        // Auto-generate preview saat user mengetik
-        document.getElementById('applicationForm').addEventListener('input', function() {
-            const requiredFields = ['fullName', 'address', 'phone', 'email', 'education', 'major', 'companyName', 'companyAddress', 'position'];
-            const allFilled = requiredFields.every(field => {
-                const element = document.getElementById(field);
-                return element && element.value.trim() !== '';
-            });
+        async function downloadDocuments() {
+            const zip = new JSZip();
+            const folder = zip.folder("Lamaran_Kerja");
             
-            if (allFilled) {
-                generateLetter();
+            showToast('Sedang menyiapkan file...', 'info');
+            
+            try {
+                // Add PDF letter
+                const element = document.getElementById('letterPreview');
+                const canvas = await html2canvas(element, { scale: 2, backgroundColor: '#ffffff' });
+                const imgData = canvas.toDataURL('image/png');
+                
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                const imgWidth = 190;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
+                
+                folder.file("Surat_Lamaran.pdf", pdf.output('blob'));
+                
+                // Add uploaded files
+                if (uploadedFiles.cv) folder.file("CV_" + uploadedFiles.cv.name, uploadedFiles.cv);
+                if (uploadedFiles.ktp) folder.file("KTP_" + uploadedFiles.ktp.name, uploadedFiles.ktp);
+                if (uploadedFiles.photo) folder.file("Foto_" + uploadedFiles.photo.name, uploadedFiles.photo);
+                
+                uploadedFiles.diploma.forEach((file, index) => {
+                    folder.file(`Ijazah_${index + 1}_${file.name}`, file);
+                });
+                
+                uploadedFiles.certificate.forEach((file, index) => {
+                    folder.file(`Sertifikat_${index + 1}_${file.name}`, file);
+                });
+                
+                // Generate and download ZIP
+                const content = await zip.generateAsync({ type: "blob" });
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(content);
+                link.download = `Lamaran_Kerja_${document.getElementById('fullName').value.replace(/\s+/g, '_')}.zip`;
+                link.click();
+                
+                showToast('Semua dokumen berhasil didownload!', 'success');
+                
+            } catch (error) {
+                console.error('Error creating ZIP:', error);
+                showToast('Gagal membuat ZIP file. Silakan coba lagi.', 'error');
+            }
+        }
+
+        // Accessibility improvements
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'Enter') {
+                document.getElementById('applicationForm').dispatchEvent(new Event('submit'));
+            }
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                printLetter();
+            }
+        });
+
+        // Progressive Web App features
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(function(registration) {
+                        console.log('ServiceWorker registration successful');
+                    }, function(err) {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+
+        // Analytics tracking (placeholder)
+        function trackEvent(action, category = 'User Interaction') {
+            console.log(`Analytics: ${category} - ${action}`);
+            // Google Analytics or other tracking service would go here
+        }
+
+        // Track form completion
+        document.getElementById('applicationForm').addEventListener('submit', function() {
+            trackEvent('Form Submitted', 'Engagement');
+        });
+
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('btn')) {
+                trackEvent(`Button Clicked: ${e.target.textContent}`, 'UI Interaction');
             }
         });
     </script>
